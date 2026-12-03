@@ -85,3 +85,5 @@ Simulation waveforms were analyzed to verify:
 **Hemanth B R**  
 M.Tech – VLSI Design  
 Amrita Vishwa Vidyapeetham
+hemanthhrh23167@gmail.com
+9880323303
