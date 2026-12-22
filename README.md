@@ -1,88 +1,179 @@
 # Multi-Channel FIFO Data Management with Round-Robin Arbitration
 
-## 📌 Project Overview
+## 1. Project Overview
 
-Designed and implemented a multi-channel FIFO-based data management system using Verilog HDL. The architecture consists of four independent FIFO buffers, a Round-Robin Arbiter, and a 4:1 Multiplexer to manage multiple data streams and provide fair access to a shared output.
+Designed and implemented a multi-channel FIFO-based data management architecture using Verilog HDL. The system consists of four independent FIFO buffers, a Round-Robin Arbiter, and a 4:1 Multiplexer to manage multiple data streams and provide fair access to a shared output.
 
 The arbiter monitors FIFO availability, generates one-hot grant signals, and automatically skips empty FIFOs during circular selection.
 
-## 🏗️ Architecture
+## 2. Architecture
 
-- **Four Independent FIFOs:** Each FIFO stores 8-bit data with a configurable depth (default: 8).
-- **Round-Robin Arbiter:** Selects available FIFO channels in circular order.
+- **FIFO Buffers:** Four independent FIFOs, each supporting 8-bit data with a configurable depth of 8.
+- **Round-Robin Arbiter:** Implements fair channel selection through circular arbitration.
 - **One-Hot Grant Generation:** Generates a 4-bit grant signal to identify the selected FIFO.
-- **Empty FIFO Skipping:** Automatically bypasses unavailable FIFO channels.
-- **4:1 Multiplexer:** Routes the selected FIFO data to a common output.
-- **Top-Level Integration:** Connects all FIFO modules, arbitration logic, and data selection circuitry.
+- **Empty FIFO Handling:** Automatically skips unavailable FIFO channels during arbitration.
+- **Data Multiplexer:** A 4:1 MUX routes the selected FIFO data to a common output.
+- **Top-Level Integration:** Integrates all FIFO modules, arbitration logic, and data selection circuitry.
 
-## ⚙️ Design Specifications
+## 3. Design Specifications
 
-| Parameter | Description |
+| Parameter | Specification |
 |---|---|
-| Number of FIFOs | 4 |
+| Number of FIFO Channels | 4 |
 | Data Width | 8 bits |
 | FIFO Depth | 8 |
 | Arbitration Scheme | Round-Robin |
 | Grant Signal | 4-bit One-Hot |
 | Output Selection | 4:1 Multiplexer |
-| HDL | Verilog |
+| Hardware Description Language | Verilog HDL |
 
-## 🧪 Functional Verification
+## 4. Functional Verification
 
-Developed a Verilog testbench to verify the integrated design under different operating conditions.
+Developed a Verilog-based testbench to verify the integrated architecture under different operating conditions.
 
-**Test Scenarios:**
+**Verification Scenarios:**
 
 1. FIFO write and read operations.
-2. Round-robin selection across all four FIFOs.
+2. Round-robin arbitration across all four channels.
 3. Automatic skipping of empty FIFOs.
-4. Arbitration when multiple FIFOs are empty.
+4. Arbitration with multiple empty FIFO channels.
 5. Continuous data-flow operation.
-6. Verification of grant signals and selected output data.
+6. Grant signal and output data validation.
 
-## 📊 Simulation Results
+## 5. Simulation and Results
 
-Simulation waveforms were analyzed to verify:
+Performed simulation and waveform analysis to validate:
 
-- Correct FIFO data storage and retrieval.
-- Circular arbitration sequence.
-- One-hot grant generation.
-- Empty-FIFO skipping behavior.
-- Correct data transfer to the shared output.
+- FIFO data storage and retrieval.
+- Correct circular arbitration sequence.
+- One-hot grant signal generation.
+- Empty-FIFO skipping functionality.
+- Correct data routing to the shared output.
 
-## 🔬 Design Flow
+## 6. Design and Verification Flow
 
-**Verilog RTL Design** → **Module Integration** → **Testbench Development** → **Functional Simulation** → **Waveform Analysis**
+Verilog RTL Development → Module Integration → Testbench Development → Functional Simulation → Waveform Analysis
 
-## 🛠️ Technologies & Concepts
+## 7. Technical Skills
 
 - Verilog HDL
 - RTL Design
 - FIFO Architecture
 - Round-Robin Arbitration
+- Digital Design
 - Testbench Development
 - Functional Verification
 - Simulation and Waveform Analysis
 
-## 🌐 Applications
+## 8. Applications
 
 - Multi-channel communication systems
-- Network-on-Chip (NoC) data handling
+- Network-on-Chip data handling
 - DMA controllers
-- Shared data buses
+- Shared data bus architectures
 - Multi-source data processing systems
 
-## 🚀 Future Enhancements
+## 9. Future Enhancements
 
-- Parameterizable number of FIFO channels.
+- Scalable architecture supporting additional FIFO channels.
 - Configurable data width and FIFO depth.
 - SystemVerilog-based verification.
-- Assertion-Based Verification (SVA) and Functional Coverage.
+- Assertion-Based Verification and Functional Coverage.
 - UVM-based verification environment.
 
 ## Author
 
 **Hemanth B R**  
-M.Tech – VLSI Design  
+M.Tech in VLSI Design  
 Amrita Vishwa Vidyapeetham
-hemanthhrh23167@gmail.com
+Email: hemanthhrh23167@gmail.com
+# Multi-Channel FIFO Data Management with Round-Robin Arbitration
+
+## 1. Project Overview
+
+Designed and implemented a multi-channel FIFO-based data management architecture using Verilog HDL. The system consists of four independent FIFO buffers, a Round-Robin Arbiter, and a 4:1 Multiplexer to manage multiple data streams and provide fair access to a shared output.
+
+The arbiter monitors FIFO availability, generates one-hot grant signals, and automatically skips empty FIFOs during circular selection.
+
+## 2. Architecture
+
+- **FIFO Buffers:** Four independent FIFOs, each supporting 8-bit data with a configurable depth of 8.
+- **Round-Robin Arbiter:** Implements fair channel selection through circular arbitration.
+- **One-Hot Grant Generation:** Generates a 4-bit grant signal to identify the selected FIFO.
+- **Empty FIFO Handling:** Automatically skips unavailable FIFO channels during arbitration.
+- **Data Multiplexer:** A 4:1 MUX routes the selected FIFO data to a common output.
+- **Top-Level Integration:** Integrates all FIFO modules, arbitration logic, and data selection circuitry.
+
+## 3. Design Specifications
+
+| Parameter | Specification |
+|---|---|
+| Number of FIFO Channels | 4 |
+| Data Width | 8 bits |
+| FIFO Depth | 8 |
+| Arbitration Scheme | Round-Robin |
+| Grant Signal | 4-bit One-Hot |
+| Output Selection | 4:1 Multiplexer |
+| Hardware Description Language | Verilog HDL |
+
+## 4. Functional Verification
+
+Developed a Verilog-based testbench to verify the integrated architecture under different operating conditions.
+
+**Verification Scenarios:**
+
+1. FIFO write and read operations.
+2. Round-robin arbitration across all four channels.
+3. Automatic skipping of empty FIFOs.
+4. Arbitration with multiple empty FIFO channels.
+5. Continuous data-flow operation.
+6. Grant signal and output data validation.
+
+## 5. Simulation and Results
+
+Performed simulation and waveform analysis to validate:
+
+- FIFO data storage and retrieval.
+- Correct circular arbitration sequence.
+- One-hot grant signal generation.
+- Empty-FIFO skipping functionality.
+- Correct data routing to the shared output.
+
+## 6. Design and Verification Flow
+
+Verilog RTL Development → Module Integration → Testbench Development → Functional Simulation → Waveform Analysis
+
+## 7. Technical Skills
+
+- Verilog HDL
+- RTL Design
+- FIFO Architecture
+- Round-Robin Arbitration
+- Digital Design
+- Testbench Development
+- Functional Verification
+- Simulation and Waveform Analysis
+
+## 8. Applications
+
+- Multi-channel communication systems
+- Network-on-Chip data handling
+- DMA controllers
+- Shared data bus architectures
+- Multi-source data processing systems
+
+## 9. Future Enhancements
+
+- Scalable architecture supporting additional FIFO channels.
+- Configurable data width and FIFO depth.
+- SystemVerilog-based verification.
+- Assertion-Based Verification and Functional Coverage.
+- UVM-based verification environment.
+
+## Author
+
+**Hemanth B R**  
+M.Tech in VLSI Design  
+Amrita Vishwa Vidyapeetham
+Email: hemanthhrh23167@gmail.com
+https://www.linkedin.com/in/hemanthbr23167/
